@@ -21,13 +21,13 @@ pygame.display.set_caption("Mon jeu")
 clock = pygame.time.Clock()
 
 background = pygame.image.load(
-    "/Users/STI29/Desktop/Projet_terminale/carte.png"
+    "Projet_terminale//carte.png"
 ).convert()
 
 background = pygame.transform.scale(background, (WIDTH, HEIGHT))
 
 curseur = pygame.image.load(
-    "/Users/STI29/Desktop/Projet_terminale/c2.png"
+    "Projet_terminale//c2.png"
 ).convert_alpha()
 
 curseur = pygame.transform.scale(curseur, (25,25))
@@ -114,11 +114,11 @@ class Ville:
         self.image = None
 
         try:
-            connexion = sqlite3.connect("file:villes.db?mode=ro", uri=True)
+            connexion = sqlite3.connect("BD_projet.db")
             curseur_db = connexion.cursor()
 
             curseur_db.execute(
-                "SELECT pays, population, superficie, malades, deces, image FROM villes WHERE nom = ?",
+                "SELECT pays, nb_hab, superficie, nb_malades, nb_morts, image FROM ville WHERE nom = ?",
                 (nom,)
             )
 
@@ -156,7 +156,7 @@ def dessiner_texte(message, police, couleur, x, y):
     screen.blit(surface, (int(x), int(y)))
 
 def dessiner_bouton_retour(souris):
-    bouton = pygame.Rect(55, 33, 145, 50)
+    bouton = pygame.Rect(55,25 , 145, 50)
 
     if bouton.collidepoint(souris):
         couleur = VERT
@@ -250,14 +250,15 @@ def dessiner_panneau_ville(ville):
 
     dessiner_texte("POPULATION", mini, GRIS, x + 30, infos_y + 65)
     dessiner_texte(ville.population, petit, BLANC, x + 30, infos_y + 88)
+    dessiner_texte("M d'habitant", petit, BLANC, x + 45, infos_y + 88)    
 
-    dessiner_texte("AREA", mini, GRIS, x + 30, infos_y + 130)
+    dessiner_texte("SUPERFICIE ", mini, GRIS, x + 30, infos_y + 130)
     dessiner_texte(ville.superficie, petit, BLANC, x + 30, infos_y + 153)
 
-    dessiner_texte("INFECTED PEOPLE", mini, GRIS, x + 30, infos_y + 195)
+    dessiner_texte("NOMBRES D'INFECTés", mini, GRIS, x + 30, infos_y + 195)
     dessiner_texte(str(ville.get_nb_malades()), petit, VERT, x + 30, infos_y + 218)
 
-    dessiner_texte("DEATHS", mini, GRIS, x + 30, infos_y + 260)
+    dessiner_texte("NOMBRES DE MORTS", mini, GRIS, x + 30, infos_y + 260)
     dessiner_texte(str(ville.get_nb_deces()), petit, BLANC, x + 30, infos_y + 283)
 
 def dessiner_panneau(x, y, largeur, hauteur, cote):
