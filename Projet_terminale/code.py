@@ -221,7 +221,7 @@ def dessiner_panneau_ville(ville):
     pygame.draw.rect(screen, (0, 70, 105), rect, 2, border_radius=15)
 
     dessiner_texte(ville.nom.upper(), petit, VERT, x + 30, y + 25)
-    dessiner_texte("CITY INFORMATION", mini, GRIS, x + 30, y + 55)
+    dessiner_texte("INFORMATIONS DE LA VILLE", mini, GRIS, x + 30, y + 55)
 
     image_x = x + (largeur - image_largeur_affichee) // 2
     image_y = y + 95
@@ -245,12 +245,12 @@ def dessiner_panneau_ville(ville):
 
     infos_y = image_y + image_hauteur + 30
 
-    dessiner_texte("COUNTRY", mini, GRIS, x + 30, infos_y)
+    dessiner_texte("PAYS", mini, GRIS, x + 30, infos_y)
     dessiner_texte(ville.pays, petit, BLANC, x + 30, infos_y + 23)
 
     dessiner_texte("POPULATION", mini, GRIS, x + 30, infos_y + 65)
     dessiner_texte(ville.population, petit, BLANC, x + 30, infos_y + 88)
-    dessiner_texte("M d'habitant", petit, BLANC, x + 45, infos_y + 88)    
+    dessiner_texte("M d'habitants", petit, BLANC, x + 55, infos_y + 88)    
 
     dessiner_texte("SUPERFICIE ", mini, GRIS, x + 30, infos_y + 130)
     dessiner_texte(ville.superficie, petit, BLANC, x + 30, infos_y + 153)
