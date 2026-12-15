@@ -1,5 +1,6 @@
 #modèle SIR
 import numpy as np
+import sqlite3
 class modeleSIR:
     def __init__(self,N,i0,beta,gamma):#N : nb habitants, i0 : nb personnes infectés au debut de l'épidémie, beta : proba tomber malade, gamma : proba de mourir/guerir
         self.nbHab = N
@@ -29,6 +30,19 @@ class modeleSIR:
         if self.epidemieFinie:
             print('temps :',t,',','Epidémie finie : S = ',self.S,',R = ',self.R)
 
-villeT = modeleSIR(45,0.5,0.375,0.125)#N,i0,beta,gamma => N : nb habitants, i0 : nb personnes infectés au debut de l'épidémie, beta : proba tomber malade, gamma : proba de mourir/guerir
-print(villeT)
-villeT.simul(16)
+def simulationVilleMaladie(maladie,ville): # ATTENTION NE MARCHE PAS
+    connexion = sqlite3.connect('BD_projet(1).db') #fichier DB !!! A MODIF
+    pointeur = connexion.cursor()
+    pointeur.execute(f"SELECT nb_hab FROM Ville WHERE nom = {ville}")
+    for row in pointeur:
+        nbHab = row[0]
+    pointeur.close()
+    pointeur2 = connexion.cursor()
+    pointeur2.execute(f"SELECT beta,gamma FROM Maladie WHERE nom = {maladie}")
+    for row in pointeur2:
+        beta,gamma = row
+    connexion.close()
+    ville = modeleSIR(nbHab,0.5,beta,gamma)#N,i0,beta,gamma => N : nb habitants, i0 : nb personnes infectés au debut de l'épidémie, beta : proba tomber malade, gamma : proba de mourir/guerir
+    print(ville)
+    ville.simul(16)
+simulationVilleMaladie('tuberculose','Paris')
